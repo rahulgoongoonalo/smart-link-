@@ -1,0 +1,27 @@
+{
+  "name": "goongoonalo-smartlinks",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Goongoonalo release smart links: React builder + Node/Express backend.",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.5"
+  }
+}

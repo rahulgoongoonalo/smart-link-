@@ -1,0 +1,77 @@
+/* Smart link page styles. Tailwind v4, matching goongoonalo.com/l/<slug>.
+   Only files in this folder are scanned, so the builder's CSS is untouched. */
+@import "tailwindcss" source(none);
+@source "./";
+
+@font-face {
+  font-family: grift;
+  src: url("../assets/fonts/grift-variable.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "grift Fallback";
+  src: local(Arial);
+  ascent-override: 85.16%;
+  descent-override: 25.05%;
+  line-gap-override: 15.03%;
+  size-adjust: 99.81%;
+}
+
+@theme {
+  --font-grift: "grift", "grift Fallback";
+  --animate-aura-pulse: auraPulse 18s ease-in-out infinite;
+  --animate-spin-slower: spinSlow 32s linear infinite;
+
+  @keyframes auraPulse {
+    0%, 100% { opacity: .36; transform: scale(1) rotate(0); }
+    50% { opacity: .52; transform: scale(1.05) rotate(180deg); }
+  }
+  @keyframes spinSlow {
+    0% { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@utility rounded-large {
+  border-radius: 40px;
+}
+
+:root {
+  --background: #0c0c11;
+  --foreground: #fff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: grift, "grift Fallback";
+}
+
+/* QR dialog: fade and lift in, blurred backdrop. */
+.smart-link-dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(.97);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: .24s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  transition-behavior: allow-discrete;
+}
+.smart-link-dialog:modal { overscroll-behavior: contain; }
+.smart-link-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+.smart-link-dialog::backdrop {
+  background-color: #0000;
+  backdrop-filter: blur(0);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: .24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.smart-link-dialog[open]::backdrop { background-color: #04040ad1; backdrop-filter: blur(12px); }
+@starting-style {
+  .smart-link-dialog[open] { opacity: 0; transform: translateY(10px) scale(.97); }
+  .smart-link-dialog[open]::backdrop { background-color: #0000; backdrop-filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
